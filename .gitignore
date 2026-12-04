@@ -1,0 +1,15 @@
+node_modules/
+.pnpm-store/
+
+.env
+.env.*
+!.env.example
+
+.next/
+dist/
+build/
+coverage/
+
+app/api/.env
+
+.DS_Store
