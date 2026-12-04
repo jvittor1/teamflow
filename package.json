@@ -4,6 +4,9 @@
   "private": true,
   "packageManager": "pnpm@10.24.0",
   "scripts": {
-    "dev": "pnpm --parallel --filter web --filter api dev"
+    "dev": "concurrently -n web,api -c cyan,magenta \"pnpm --filter web dev\" \"pnpm --filter api start:dev\""
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
   }
 }
