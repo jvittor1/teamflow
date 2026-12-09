@@ -25,3 +25,6 @@ export const workspaces = pgTable(
   },
   (table) => [uniqueIndex('workspaces_slug_unique').on(table.slug)],
 );
+
+export type Workspace = typeof workspaces.$inferSelect;
+export type NewWorkspace = typeof workspaces.$inferInsert;

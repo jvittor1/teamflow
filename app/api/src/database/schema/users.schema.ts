@@ -27,3 +27,7 @@ export const users = pgTable(
   },
   (table) => [uniqueIndex('users_email_unique').on(table.email)],
 );
+
+export type User = typeof users.$inferSelect;
+export type NewUser = typeof users.$inferInsert;
+export type PublicUser = Omit<User, 'passwordHash'>;
