@@ -1,8 +1,9 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { DatabaseService } from '../../database/database.service.js';
-import { users } from '../../database/schema/index.js';
+import { PublicUser, User, users } from '../../database/schema/index.js';
 import { eq } from 'drizzle-orm';
 import { UpdateUserDto } from './dto/update-user.dto.js';
+import { CreateUserDto } from './dto/create-user.dto.js';
 
 @Injectable()
 export class UsersService {
@@ -20,7 +21,7 @@ export class UsersService {
       .from(users);
   }
 
-  async findById(id: string) {
+  async findById(id: string): Promise<PublicUser> {
     const [user] = await this.database.db
       .select({
         id: users.id,
@@ -37,6 +38,38 @@ export class UsersService {
       throw new NotFoundException('User not found');
     }
 
+    return user;
+  }
+
+  async findByEmail(email: string): Promise<User | undefined> {
+    const [user] = await this.database.db
+      .select({
+        id: users.id,
+        name: users.name,
+        email: users.email,
+        passwordHash: users.passwordHash,
+        createdAt: users.createdAt,
+        updatedAt: users.updatedAt,
+      })
+      .from(users)
+      .where(eq(users.email, email))
+      .limit(1);
+
+    if (!user) {
+      throw new NotFoundException('User not found');
+    }
+
+    return user;
+  }
+
+  async createUser(data: CreateUserDto): Promise<PublicUser> {
+    const [user] = await this.database.db.insert(users).values(data).returning({
+      id: users.id,
+      name: users.name,
+      email: users.email,
+      createdAt: users.createdAt,
+      updatedAt: users.updatedAt,
+    });
     return user;
   }
 

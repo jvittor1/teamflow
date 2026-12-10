@@ -4,6 +4,9 @@ import { ConfigModule } from '@nestjs/config';
 import { AppService } from './app.service.js';
 import { DatabaseModule } from './database/database.module.js';
 import { UsersModule } from './modules/users/users.module.js';
+import { AuthController } from './modules/auth/auth.controller.js';
+import { AuthService } from './modules/auth/auth.service.js';
+import { AuthModule } from './modules/auth/auth.module.js';
 
 @Module({
   imports: [
@@ -12,8 +15,9 @@ import { UsersModule } from './modules/users/users.module.js';
     }),
     DatabaseModule,
     UsersModule,
+    AuthModule,
   ],
-  controllers: [AppController],
-  providers: [AppService],
+  controllers: [AppController, AuthController],
+  providers: [AppService, AuthService],
 })
 export class AppModule {}
