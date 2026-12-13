@@ -20,7 +20,10 @@ export class WorkspaceMembersService {
   ) {}
 
   async findAllMembers(workspaceId: string, actorId: string) {
-    const workspace = await this.workspacesService.findById(workspaceId);
+    const workspace = await this.workspacesService.findById(
+      workspaceId,
+      actorId,
+    );
     if (!workspace) {
       throw new NotFoundException('Workspace not found');
     }
@@ -57,7 +60,10 @@ export class WorkspaceMembersService {
     await this.checkPermission(workspaceId, actorId);
 
     const { userId, role } = data;
-    const workspace = await this.workspacesService.findById(workspaceId);
+    const workspace = await this.workspacesService.findById(
+      workspaceId,
+      actorId,
+    );
     if (!workspace) {
       throw new NotFoundException('Workspace not found');
     }
@@ -85,7 +91,10 @@ export class WorkspaceMembersService {
     // Check if the actor has permission to remove a member
     await this.checkPermission(workspaceId, actorId);
 
-    const workspace = await this.workspacesService.findById(workspaceId);
+    const workspace = await this.workspacesService.findById(
+      workspaceId,
+      actorId,
+    );
     if (!workspace) {
       throw new NotFoundException('Workspace not found');
     }
@@ -126,7 +135,10 @@ export class WorkspaceMembersService {
 
     const { role } = data;
 
-    const workspace = await this.workspacesService.findById(workspaceId);
+    const workspace = await this.workspacesService.findById(
+      workspaceId,
+      actorId,
+    );
     if (!workspace) {
       throw new NotFoundException('Workspace not found');
     }
