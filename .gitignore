@@ -1,15 +1,35 @@
+    # Dependencies
 node_modules/
 .pnpm-store/
 
+# Environment variables
 .env
 .env.*
 !.env.example
 
+# Next.js
 .next/
+out/
+
+# Build outputs
 dist/
 build/
+
+# Tests
 coverage/
+test-results/
+playwright-report/
 
-app/api/.env
+# Logs
+*.log
 
+# TypeScript
+*.tsbuildinfo
+
+# Tooling
+.turbo/
+.vercel/
+
+# OS
 .DS_Store
+Thumbs.db
