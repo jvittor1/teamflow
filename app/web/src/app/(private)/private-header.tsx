@@ -1,0 +1,74 @@
+import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { SidebarTrigger } from "@/components/ui/sidebar";
+import { Bell, User, Users } from "lucide-react";
+import { CurrentPageTitle } from "./current-page-title";
+import { ThemeToggle } from "./theme-toggle";
+
+export function PrivateHeader() {
+  return (
+    <header className="bg-tf-surface border-tf-line flex w-full items-center justify-between border-b py-3 pr-5 pl-8">
+      <div className="flex items-center gap-4">
+        <SidebarTrigger className="rounded-sm" />
+        <CurrentPageTitle />
+      </div>
+      <div className="flex items-center gap-2">
+        <ThemeToggle />
+
+        <DropdownMenu>
+          <DropdownMenuTrigger
+            render={
+              <Button
+                size="lg"
+                className="rounded-sm border-none"
+                variant="outline"
+              >
+                <Bell />
+              </Button>
+            }
+          />
+          <DropdownMenuContent>
+            <DropdownMenuGroup>
+              <DropdownMenuLabel className="text-tf-fg font-bold">
+                Notificações
+              </DropdownMenuLabel>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem>Profile</DropdownMenuItem>
+              <DropdownMenuItem>Teste</DropdownMenuItem>
+            </DropdownMenuGroup>
+          </DropdownMenuContent>
+        </DropdownMenu>
+
+        <DropdownMenu>
+          <DropdownMenuTrigger
+            render={
+              <Button
+                className="bg-tf-brand text-tf-brand-on rounded-md border-none"
+                variant="default"
+              >
+                <User />
+              </Button>
+            }
+          />
+          <DropdownMenuContent>
+            <DropdownMenuGroup>
+              <DropdownMenuItem className="flex items-center gap-2">
+                <Users /> Membros e workspace
+              </DropdownMenuItem>
+            </DropdownMenuGroup>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem>Sair</DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </div>
+    </header>
+  );
+}
