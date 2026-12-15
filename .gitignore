@@ -1,7 +1,7 @@
     # Dependencies
 node_modules/
 .pnpm-store/
-
+*.tsbuildinfo
 # Environment variables
 .env
 .env.*
