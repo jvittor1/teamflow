@@ -46,75 +46,148 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* TeamFlow: superfícies */
+  --color-tf-app: var(--tf-bg-app);
+  --color-tf-surface: var(--tf-bg-surface);
+  --color-tf-sidebar: var(--tf-bg-sidebar);
+  --color-tf-hover: var(--tf-bg-hover);
+  --color-tf-line: var(--tf-border-subtle);
+  --color-tf-overlay: var(--tf-overlay);
+
+  /* TeamFlow: texto */
+  --color-tf-fg: var(--tf-text-primary);
+  --color-tf-fg-muted: var(--tf-text-secondary);
+
+  /* TeamFlow: marca */
+  --color-tf-brand: var(--tf-brand);
+  --color-tf-brand-on: var(--tf-brand-on);
+  --color-tf-brand-soft: var(--tf-brand-soft-bg);
+  --color-tf-brand-soft-fg: var(--tf-brand-soft-text);
+
+  /* TeamFlow: estados */
+  --color-tf-danger: var(--tf-danger-fg);
+  --color-tf-danger-soft: var(--tf-danger-bg);
+  --color-tf-warning: var(--tf-warning-fg);
+  --color-tf-warning-soft: var(--tf-warning-bg);
+  --color-tf-success: var(--tf-success-fg);
+  --color-tf-success-soft: var(--tf-success-bg);
+
+  /* TeamFlow: avatares */
+  --color-tf-avatar-1: var(--tf-avatar-1);
+  --color-tf-avatar-2: var(--tf-avatar-2);
+  --color-tf-avatar-3: var(--tf-avatar-3);
+  --color-tf-avatar-4: var(--tf-avatar-4);
+  --color-tf-avatar-5: var(--tf-avatar-5);
 }
 
 :root {
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
   --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
+
+  /* superfícies */
+  --tf-bg-app: #f7f7f9;
+  --tf-bg-surface: #ffffff;
+  --tf-bg-sidebar: #f2f1f7;
+  --tf-bg-hover: #f0eff4;
+  --tf-border-subtle: #e7e6ed;
+  --tf-overlay: rgba(15, 12, 30, 0.4);
+
+  /* texto */
+  --tf-text-primary: #1d1b27;
+  --tf-text-secondary: #6b6878;
+
+  /* marca (roxo) */
+  --tf-brand: #6540c9;
+  --tf-brand-on: #ffffff;
+  --tf-brand-soft-bg: #efeafc;
+  --tf-brand-soft-text: #4a2ca8;
+
+  /* perigo: erro, atraso, prioridade alta */
+  --tf-danger-fg: #c8372d;
+  --tf-danger-bg: #fdeceb;
+
+  /* aviso: prioridade média */
+  --tf-warning-fg: #a8650c;
+  --tf-warning-bg: #fdf2df;
+
+  /* sucesso: status Done */
+  --tf-success-fg: #23794a;
+  --tf-success-bg: #e5f4ec;
+
+  /* avatares (iguais nos dois temas) */
+  --tf-avatar-1: #6540c9;
+  --tf-avatar-2: #2f6f8f;
+  --tf-avatar-3: #a14f7a;
+  --tf-avatar-4: #7a6a2c;
+  --tf-avatar-5: #3f7a5c;
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
   --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+
+  --tf-bg-app: #15141b;
+  --tf-bg-surface: #1c1b24;
+  --tf-bg-sidebar: #191821;
+  --tf-bg-hover: #262431;
+  --tf-border-subtle: #2e2c3a;
+
+  --tf-text-primary: #ecebf3;
+  --tf-text-secondary: #9a97aa;
+
+  --tf-brand: #9b82ef;
+  --tf-brand-on: #15141b;
+  --tf-brand-soft-bg: #2a2442;
+  --tf-brand-soft-text: #cbbfff;
+
+  --tf-danger-fg: #f08a82;
+  --tf-danger-bg: #3a2022;
+
+  --tf-warning-fg: #e9b25e;
+  --tf-warning-bg: #37290f;
+
+  --tf-success-fg: #6ccf9a;
+  --tf-success-bg: #14301f;
+}
+
+:root,
+.dark {
+  --background: var(--tf-bg-app);
+  --foreground: var(--tf-text-primary);
+  --card: var(--tf-bg-surface);
+  --card-foreground: var(--tf-text-primary);
+  --popover: var(--tf-bg-surface);
+  --popover-foreground: var(--tf-text-primary);
+  --primary: var(--tf-brand);
+  --primary-foreground: var(--tf-brand-on);
+  --secondary: var(--tf-bg-hover);
+  --secondary-foreground: var(--tf-text-primary);
+  --muted: var(--tf-bg-hover);
+  --muted-foreground: var(--tf-text-secondary);
+  --accent: var(--tf-brand-soft-bg);
+  --accent-foreground: var(--tf-brand-soft-text);
+  --destructive: var(--tf-danger-fg);
+  --border: var(--tf-border-subtle);
+  --input: var(--tf-border-subtle);
+  --ring: var(--tf-brand);
+
+  --sidebar: var(--tf-bg-sidebar);
+  --sidebar-foreground: var(--tf-text-primary);
+  --sidebar-primary: var(--tf-brand);
+  --sidebar-primary-foreground: var(--tf-brand-on);
+  --sidebar-accent: var(--tf-brand-soft-bg);
+  --sidebar-accent-foreground: var(--tf-brand-soft-text);
+  --sidebar-border: var(--tf-border-subtle);
+  --sidebar-ring: var(--tf-brand);
 }
 
 @layer base {

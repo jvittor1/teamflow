@@ -4,7 +4,10 @@
   "private": true,
   "packageManager": "pnpm@10.24.0",
   "scripts": {
-    "dev": "concurrently -n web,api -c cyan,magenta \"pnpm --filter web dev\" \"pnpm --filter api start:dev\""
+    "dev": "concurrently -n web,api -c cyan,magenta \"pnpm --filter web dev\" \"pnpm --filter api start:dev\"",
+    "docker:install:web": "docker compose exec web pnpm install",
+    "docker:install:api": "docker compose exec api pnpm install",
+    "docker:install": "docker compose exec web pnpm install && docker compose exec api pnpm install"
   },
   "devDependencies": {
     "concurrently": "^10.1.0"
