@@ -30,6 +30,7 @@ import {
 } from "@/components/ui/sidebar";
 import { Logo } from "./logo";
 import { Button } from "./ui/button";
+import { WorkspaceSwitcher } from "./workspace--switcher";
 
 const mainNav = [
   { title: "Overview", href: "/overview", icon: Home },
@@ -62,14 +63,7 @@ function AppSidebarContent() {
         <Logo size="sm" />
 
         {/* Seletor de workspace */}
-        <Button
-          variant={"outline"}
-          type="button"
-          className="border-sidebar-border bg-background hover:bg-sidebar-accent flex h-10 w-full items-center justify-between rounded-lg border px-3 text-sm font-medium"
-        >
-          Acme Tecnologia
-          <ChevronDown className="size-4" />
-        </Button>
+        <WorkspaceSwitcher />
       </SidebarHeader>
 
       <SidebarContent>
