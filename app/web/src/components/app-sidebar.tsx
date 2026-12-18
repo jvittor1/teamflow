@@ -100,7 +100,7 @@ function AppSidebarContent() {
             <span className="sr-only">Novo canal</span>
           </SidebarGroupAction>
           <SidebarGroupContent>
-            <SidebarMenu className="gap-1">
+            <SidebarMenu className="gap-0">
               {channels.map((channel) => {
                 const href = `/channels/${channel.name}`;
                 return (
