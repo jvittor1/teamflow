@@ -5,14 +5,6 @@ import { Check, ChevronDown, Plus } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
-import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuGroup,
@@ -21,8 +13,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { CreateWorkspaceDialog } from "@/components/workspaces/create-workspace-dialog";
 
 type Workspace = { id: string; name: string };
 
@@ -35,19 +26,12 @@ export function WorkspaceSwitcher() {
   const [workspaces, setWorkspaces] = React.useState(initialWorkspaces);
   const [activeId, setActiveId] = React.useState(initialWorkspaces[0].id);
   const [dialogOpen, setDialogOpen] = React.useState(false);
-  const [name, setName] = React.useState("");
-
   const active = workspaces.find((w) => w.id === activeId) ?? workspaces[0];
 
-  function handleCreate(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    const trimmed = name.trim();
-    if (!trimmed) return;
-
-    const created = { id: crypto.randomUUID(), name: trimmed };
+  function handleCreate(name: string) {
+    const created = { id: crypto.randomUUID(), name };
     setWorkspaces((prev) => [...prev, created]);
     setActiveId(created.id);
-    setName("");
     setDialogOpen(false);
   }
 
@@ -92,43 +76,11 @@ export function WorkspaceSwitcher() {
         </DropdownMenuContent>
       </DropdownMenu>
 
-      {/* Fora do dropdown, controlado por estado */}
-      <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-        <DialogContent>
-          <form onSubmit={handleCreate} className="grid gap-4">
-            <DialogHeader>
-              <DialogTitle>Criar workspace</DialogTitle>
-              <DialogDescription>
-                Dê um nome para o seu novo workspace.
-              </DialogDescription>
-            </DialogHeader>
-
-            <div className="grid gap-2">
-              <Label htmlFor="workspace-name">Nome</Label>
-              <Input
-                id="workspace-name"
-                placeholder="Ex: Minha Empresa"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                autoFocus
-              />
-            </div>
-
-            <DialogFooter>
-              <Button
-                type="button"
-                variant="outline"
-                onClick={() => setDialogOpen(false)}
-              >
-                Cancelar
-              </Button>
-              <Button type="submit" disabled={!name.trim()}>
-                Criar
-              </Button>
-            </DialogFooter>
-          </form>
-        </DialogContent>
-      </Dialog>
+      <CreateWorkspaceDialog
+        open={dialogOpen}
+        onOpenChange={setDialogOpen}
+        onCreate={handleCreate}
+      />
     </>
   );
 }

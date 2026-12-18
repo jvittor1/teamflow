@@ -12,6 +12,7 @@ import { SidebarTrigger } from "@/components/ui/sidebar";
 import { Bell, User, Users } from "lucide-react";
 import { CurrentPageTitle } from "./current-page-title";
 import { ThemeToggle } from "./theme-toggle";
+import Link from "next/link";
 
 export function PrivateHeader() {
   return (
@@ -60,8 +61,10 @@ export function PrivateHeader() {
           />
           <DropdownMenuContent>
             <DropdownMenuGroup>
-              <DropdownMenuItem className="flex items-center gap-2">
-                <Users /> Membros e workspace
+              <DropdownMenuItem>
+                <Link href={"/members"} className="flex items-center gap-2">
+                  <Users /> Membros e workspace
+                </Link>
               </DropdownMenuItem>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />

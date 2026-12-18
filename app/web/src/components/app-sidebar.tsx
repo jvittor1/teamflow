@@ -30,7 +30,7 @@ import {
 } from "@/components/ui/sidebar";
 import { Logo } from "./logo";
 import { Button } from "./ui/button";
-import { WorkspaceSwitcher } from "./workspace--switcher";
+import { WorkspaceSwitcher } from "./workspaces/workspace--switcher";
 
 const mainNav = [
   { title: "Overview", href: "/overview", icon: Home },
