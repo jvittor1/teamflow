@@ -2,14 +2,20 @@ import { cn } from "@/lib/utils";
 
 export type Priority = "alta" | "media" | "baixa";
 
-const STYLES: Record<Priority, { label: string; className: string }> = {
-  alta: { label: "Alta", className: "bg-tf-danger-soft text-tf-danger" },
-  media: { label: "Média", className: "bg-tf-warning-soft text-tf-warning" },
-  baixa: { label: "Baixa", className: "bg-muted text-muted-foreground" },
+export const PRIORITY_LABEL: Record<Priority, string> = {
+  alta: "Alta",
+  media: "Média",
+  baixa: "Baixa",
+};
+
+const STYLES: Record<Priority, { className: string }> = {
+  alta: { className: "bg-tf-danger-soft text-tf-danger" },
+  media: { className: "bg-tf-warning-soft text-tf-warning" },
+  baixa: { className: "bg-muted text-muted-foreground" },
 };
 
 export function PriorityBadge({ priority }: { priority: Priority }) {
-  const { label, className } = STYLES[priority];
+  const { className } = STYLES[priority];
   return (
     <span
       className={cn(
@@ -17,7 +23,7 @@ export function PriorityBadge({ priority }: { priority: Priority }) {
         className,
       )}
     >
-      {label}
+      {PRIORITY_LABEL[priority]}
     </span>
   );
 }

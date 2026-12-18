@@ -1,4 +1,6 @@
+import { Suspense } from "react";
 import Link from "next/link";
+import { connection } from "next/server";
 import { ChevronDown, Hash, Plus } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -78,11 +80,6 @@ function TaskRow({
 }
 
 export default function Overview() {
-  const today = new Intl.DateTimeFormat("pt-BR", {
-    weekday: "long",
-    day: "numeric",
-    month: "long",
-  }).format(new Date());
   const overdueCount = upcomingTasks.filter((t) => t.overdue).length;
 
   return (
@@ -91,30 +88,40 @@ export default function Overview() {
         <h1 className="text-2xl font-semibold tracking-tight">
           Olá, {currentUser.name.split(" ")[0]}
         </h1>
-        <p className="text-muted-foreground mt-1 text-sm">
-          <span className="capitalize">{today}</span>. Você tem {myTasks.length}{" "}
-          {myTasks.length === 1 ? "tarefa em aberto" : "tarefas em aberto"} e{" "}
-          {overdueCount} {overdueCount === 1 ? "atrasada" : "atrasadas"} no
-          workspace.
-        </p>
+        <Suspense
+          fallback={
+            <p className="text-muted-foreground mt-1 text-sm">
+              Você tem {myTasks.length}{" "}
+              {myTasks.length === 1 ? "tarefa em aberto" : "tarefas em aberto"}{" "}
+              e {overdueCount}{" "}
+              {overdueCount === 1 ? "atrasada" : "atrasadas"} no workspace.
+            </p>
+          }
+        >
+          <TodaySummary taskCount={myTasks.length} overdueCount={overdueCount} />
+        </Suspense>
         <div className="mt-4 flex flex-wrap gap-2">
-          <Button className={"flex items-center gap-1 px-4 py-5 text-sm"}>
+          <Button
+            className="flex items-center gap-1 p-4"
+            render={<Link href="/tasks?new=true" scroll={false} />}
+            nativeButton={false}
+          >
             <Plus />
             Criar tarefa
           </Button>
 
           <DropdownMenu>
-            <DropdownMenuTrigger>
-              <Button variant="outline" className={"px-4 py-5 text-sm"}>
-                <Hash />
-                Abrir um canal
-                <ChevronDown />
-              </Button>
+            <DropdownMenuTrigger
+              render={<Button variant="outline" className="p-4" />}
+            >
+              <Hash />
+              Abrir um canal
+              <ChevronDown />
             </DropdownMenuTrigger>
             <DropdownMenuContent align="start" className="w-72">
               {allChannels.map((c) => (
-                <>
-                  <DropdownMenuItem key={c.slug} className="items-start">
+                <div key={c.slug}>
+                  <DropdownMenuItem className="items-start">
                     <Link href={`/channels/${c.slug}`} className="p-1">
                       <div className="flex items-center gap-1">
                         <Hash className="mt-0.5" />
@@ -127,7 +134,7 @@ export default function Overview() {
                     </Link>
                   </DropdownMenuItem>
                   <DropdownMenuSeparator />
-                </>
+                </div>
               ))}
             </DropdownMenuContent>
           </DropdownMenu>
@@ -203,5 +210,30 @@ export default function Overview() {
         </div>
       </div>
     </div>
+  );
+}
+
+async function TodaySummary({
+  taskCount,
+  overdueCount,
+}: {
+  taskCount: number;
+  overdueCount: number;
+}) {
+  await connection();
+
+  const today = new Intl.DateTimeFormat("pt-BR", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+  }).format(new Date());
+
+  return (
+    <p className="text-muted-foreground mt-1 text-sm">
+      <span className="capitalize">{today}</span>. Você tem {taskCount}{" "}
+      {taskCount === 1 ? "tarefa em aberto" : "tarefas em aberto"} e{" "}
+      {overdueCount} {overdueCount === 1 ? "atrasada" : "atrasadas"} no
+      workspace.
+    </p>
   );
 }

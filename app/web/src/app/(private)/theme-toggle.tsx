@@ -12,9 +12,7 @@ export function ThemeToggle() {
     const prefersDark = window.matchMedia(
       "(prefers-color-scheme: dark)",
     ).matches;
-    const shouldUseDark = savedTheme
-      ? savedTheme === "dark"
-      : prefersDark;
+    const shouldUseDark = savedTheme ? savedTheme === "dark" : prefersDark;
 
     document.documentElement.classList.toggle("dark", shouldUseDark);
   }, []);
@@ -29,7 +27,7 @@ export function ThemeToggle() {
       type="button"
       size="lg"
       className="rounded-sm border-none"
-      variant="outline"
+      variant="secondary"
       aria-label="Alternar tema claro ou escuro"
       title="Alternar tema"
       onClick={toggleTheme}

@@ -74,7 +74,7 @@ export const recentActivity = [
   {
     id: "a1",
     user: { id: "rafael", name: "Rafael Lima" },
-    text: "moveu “Corrigir fluxo de autenticação” para In progress",
+    text: "moveu “Corrigir fluxo de autenticação” para Em andamento",
     time: "Hoje, 09:48",
   },
   {
