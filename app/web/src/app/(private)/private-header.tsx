@@ -29,7 +29,7 @@ export function PrivateHeader() {
               <Button
                 size="lg"
                 className="rounded-sm border-none"
-                variant="outline"
+                variant="secondary"
               >
                 <Bell />
               </Button>

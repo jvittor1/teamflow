@@ -158,7 +158,7 @@ function AppSidebarContent() {
           </div>
           <Button
             type="button"
-            variant={"outline"}
+            variant={"secondary"}
             className={"rounded-sm border-none"}
             aria-label="Sair"
           >
