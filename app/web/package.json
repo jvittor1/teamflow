@@ -4,11 +4,12 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "pnpm --filter @teamflow/contracts build && next build",
     "start": "next start",
     "lint": "eslint"
   },
   "dependencies": {
+    "@teamflow/contracts": "workspace:*",
     "@base-ui/react": "^1.9.0",
     "@hookform/resolvers": "^7.0.20",
     "@phosphor-icons/react": "^2.1.10",

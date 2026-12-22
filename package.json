@@ -4,10 +4,12 @@
   "private": true,
   "packageManager": "pnpm@10.24.0",
   "scripts": {
-    "dev": "concurrently -n web,api -c cyan,magenta \"pnpm --filter web dev\" \"pnpm --filter api start:dev\"",
-    "docker:install:web": "docker compose exec web pnpm install",
-    "docker:install:api": "docker compose exec api pnpm install",
-    "docker:install": "docker compose exec web pnpm install && docker compose exec api pnpm install"
+    "db:up": "docker compose up -d postgres",
+    "db:down": "docker compose stop postgres",
+    "db:logs": "docker compose logs -f postgres",
+    "drizzle": "pnpm --filter api run",
+    "dev": "pnpm --filter @teamflow/contracts build && concurrently -k -n contracts,api,web -c cyan,magenta,green \"pnpm --filter @teamflow/contracts dev\" \"pnpm --filter api start:dev\" \"pnpm --filter web dev\"",
+    "build": "pnpm --filter @teamflow/contracts build && pnpm --filter api exec nest build && pnpm --filter web exec next build"
   },
   "devDependencies": {
     "concurrently": "^10.1.0"
