@@ -1,10 +1,11 @@
 import {
   ConflictException,
   Injectable,
+  NotFoundException,
   UnauthorizedException,
 } from '@nestjs/common';
-import { AuthRegisterDto } from './dto/auth-register.dto.js';
-import { AuthLoginDto } from './dto/auth-login.dto.js';
+import type { LoginRequest } from '@teamflow/contracts/auth';
+import type { RegisterRequest } from '@teamflow/contracts/register';
 import { JwtService } from '@nestjs/jwt';
 import { UsersService } from '../users/users.service.js';
 import * as argon2 from 'argon2';
@@ -16,7 +17,7 @@ export class AuthService {
     private readonly usersService: UsersService,
   ) {}
 
-  async registerUser(data: AuthRegisterDto) {
+  async registerUser(data: RegisterRequest) {
     const { name, email, password } = data;
 
     // check if user already exists
@@ -53,7 +54,7 @@ export class AuthService {
     }
   }
 
-  async loginUser(data: AuthLoginDto) {
+  async loginUser(data: LoginRequest) {
     const { email, password } = data;
 
     // find user by email
@@ -77,6 +78,17 @@ export class AuthService {
     const { passwordHash: _, ...userWithoutPassword } = user;
 
     return { user: userWithoutPassword, token };
+  }
+
+  async getMe(userId: string) {
+    try {
+      return await this.usersService.findById(userId);
+    } catch (error) {
+      if (error instanceof NotFoundException) {
+        throw new UnauthorizedException('Invalid session');
+      }
+      throw error;
+    }
   }
 
   private async hashPassword(password: string): Promise<string> {

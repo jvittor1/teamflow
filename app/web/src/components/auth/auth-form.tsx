@@ -8,8 +8,13 @@ import {
   type Path,
   useForm,
 } from "react-hook-form";
+import { useState } from "react";
+import { Eye, EyeOff } from "lucide-react";
 import * as z from "zod";
+import { loginRequestSchema } from "@teamflow/contracts/auth";
+import { registerRequestSchema } from "@teamflow/contracts/register";
 
+import { loginAction, registerAction } from "@/app/actions/auth";
 import { Button } from "@/components/ui/button";
 import {
   Field,
@@ -19,22 +24,22 @@ import {
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 
-const emailSchema = z.email("Please enter a valid email address.");
 const passwordSchema = z
   .string()
-  .min(8, "Password must be at least 8 characters.")
+  .min(4, "Password must be at least 4' characters.")
   .max(32, "Password must be at most 32 characters.");
 
-const loginSchema = z.object({
-  email: emailSchema,
-  password: passwordSchema,
-});
+const loginSchema = loginRequestSchema;
 
-const registerSchema = z.object({
-  name: z.string().min(1, "Please enter your name."),
-  email: emailSchema,
-  password: passwordSchema,
-});
+const registerSchema = registerRequestSchema
+  .extend({
+    password: passwordSchema,
+    confirmPassword: z.string().min(1, "Confirme sua senha."),
+  })
+  .refine((data) => data.password === data.confirmPassword, {
+    message: "As senhas não coincidem.",
+    path: ["confirmPassword"],
+  });
 
 type LoginValues = z.infer<typeof loginSchema>;
 type RegisterValues = z.infer<typeof registerSchema>;
@@ -48,6 +53,8 @@ type AuthFieldProps<T extends FieldValues> = {
   placeholder: string;
   type?: "text" | "email" | "password";
   autoComplete: string;
+  toggleVisibility?: boolean;
+  visibilityLabel?: string;
 };
 
 function AuthField<T extends FieldValues>({
@@ -58,7 +65,11 @@ function AuthField<T extends FieldValues>({
   placeholder,
   type = "text",
   autoComplete,
+  toggleVisibility = false,
+  visibilityLabel = "senha",
 }: AuthFieldProps<T>) {
+  const [isPasswordVisible, setIsPasswordVisible] = useState(false);
+
   return (
     <Controller
       name={name}
@@ -66,15 +77,32 @@ function AuthField<T extends FieldValues>({
       render={({ field, fieldState }) => (
         <Field data-invalid={fieldState.invalid}>
           <FieldLabel htmlFor={id}>{label}</FieldLabel>
-          <Input
-            {...field}
-            id={id}
-            type={type}
-            className="rounded-sm py-4"
-            aria-invalid={fieldState.invalid}
-            placeholder={placeholder}
-            autoComplete={autoComplete}
-          />
+          <div className={toggleVisibility ? "relative" : undefined}>
+            <Input
+              {...field}
+              id={id}
+              type={toggleVisibility && isPasswordVisible ? "text" : type}
+              className={
+                toggleVisibility ? "rounded-sm py-4 pr-10" : "rounded-sm py-4"
+              }
+              aria-invalid={fieldState.invalid}
+              placeholder={placeholder}
+              autoComplete={autoComplete}
+            />
+            {toggleVisibility && (
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon-sm"
+                className="absolute top-1/2 right-1 -translate-y-1/2 active:-translate-y-1/2!"
+                aria-label={`${isPasswordVisible ? "Ocultar" : "Mostrar"} ${visibilityLabel}`}
+                aria-pressed={isPasswordVisible}
+                onClick={() => setIsPasswordVisible((visible) => !visible)}
+              >
+                {isPasswordVisible ? <Eye /> : <EyeOff />}
+              </Button>
+            )}
+          </div>
           {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
         </Field>
       )}
@@ -83,6 +111,7 @@ function AuthField<T extends FieldValues>({
 }
 
 function LoginForm() {
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const form = useForm<LoginValues>({
     resolver: zodResolver(loginSchema),
     defaultValues: {
@@ -91,8 +120,10 @@ function LoginForm() {
     },
   });
 
-  function onSubmit(data: LoginValues) {
-    console.log(data);
+  async function onSubmit(data: LoginValues) {
+    setErrorMessage(null);
+    const result = await loginAction(data);
+    if (result?.error) setErrorMessage(result.error);
   }
 
   return (
@@ -115,9 +146,16 @@ function LoginForm() {
           type="password"
           placeholder="Insira sua senha"
           autoComplete="current-password"
+          toggleVisibility
         />
-        <Button size="lg" type="submit" className="p-5 text-sm">
-          Entrar
+        {errorMessage && <FieldError>{errorMessage}</FieldError>}
+        <Button
+          size="lg"
+          type="submit"
+          className="p-5 text-sm"
+          disabled={form.formState.isSubmitting}
+        >
+          {form.formState.isSubmitting ? "Entrando..." : "Entrar"}
         </Button>
       </FieldGroup>
     </form>
@@ -125,17 +163,21 @@ function LoginForm() {
 }
 
 function RegisterForm() {
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const form = useForm<RegisterValues>({
     resolver: zodResolver(registerSchema),
     defaultValues: {
       name: "",
       email: "",
       password: "",
+      confirmPassword: "",
     },
   });
 
-  function onSubmit(data: RegisterValues) {
-    console.log(data);
+  async function onSubmit(data: RegisterValues) {
+    setErrorMessage(null);
+    const result = await registerAction(data);
+    if (result?.error) setErrorMessage(result.error);
   }
 
   return (
@@ -166,9 +208,27 @@ function RegisterForm() {
           type="password"
           placeholder="Insira sua senha"
           autoComplete="new-password"
+          toggleVisibility
         />
-        <Button size="lg" type="submit" className="p-5 text-sm">
-          Criar conta
+        <AuthField
+          control={form.control}
+          name="confirmPassword"
+          id="register-confirm-password"
+          label="Confirmar senha"
+          type="password"
+          placeholder="Confirme sua senha"
+          autoComplete="new-password"
+          toggleVisibility
+          visibilityLabel="confirmação de senha"
+        />
+        {errorMessage && <FieldError>{errorMessage}</FieldError>}
+        <Button
+          size="lg"
+          type="submit"
+          className="p-5 text-sm"
+          disabled={form.formState.isSubmitting}
+        >
+          {form.formState.isSubmitting ? "Criando..." : "Criar conta"}
         </Button>
       </FieldGroup>
     </form>

@@ -1,12 +1,12 @@
 {
   "name": "@teamflow/contracts",
   "version": "0.0.1",
-  "'p'rivate": true,
+  "private": true,
   "type": "module",
   "exports": {
-    "./auth": {
-      "types": "./dist/auth.d.ts",
-      "import": "./dist/auth.js"
+    "./*": {
+      "types": "./dist/*.d.ts",
+      "import": "./dist/*.js"
     }
   },
   "scripts": {

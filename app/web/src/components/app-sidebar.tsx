@@ -31,6 +31,7 @@ import {
 import { Logo } from "./logo";
 import { Button } from "./ui/button";
 import { WorkspaceSwitcher } from "./workspaces/workspace--switcher";
+import { logoutAction } from "@/app/actions/auth";
 
 const mainNav = [
   { title: "Overview", href: "/overview", icon: Home },
@@ -56,6 +57,10 @@ export function AppSidebar() {
 
 function AppSidebarContent() {
   const pathname = usePathname();
+
+  async function handleLogout() {
+    await logoutAction();
+  }
 
   return (
     <Sidebar>
@@ -159,6 +164,7 @@ function AppSidebarContent() {
           <Button
             type="button"
             variant={"secondary"}
+            onClick={handleLogout}
             className={"rounded-sm border-none"}
             aria-label="Sair"
           >

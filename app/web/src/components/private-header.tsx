@@ -1,3 +1,5 @@
+"use client";
+
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -13,8 +15,13 @@ import { Bell, User, Users } from "lucide-react";
 import { CurrentPageTitle } from "./current-page-title";
 import { ThemeToggle } from "./theme-toggle";
 import Link from "next/link";
+import { logoutAction } from "../app/actions/auth";
 
 export function PrivateHeader() {
+  async function handleLogout() {
+    await logoutAction();
+  }
+
   return (
     <header className="bg-tf-surface border-tf-line flex w-full items-center justify-between border-b py-3 pr-5 pl-8">
       <div className="flex items-center gap-4">
@@ -68,7 +75,7 @@ export function PrivateHeader() {
               </DropdownMenuItem>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
-            <DropdownMenuItem>Sair</DropdownMenuItem>
+            <DropdownMenuItem onClick={handleLogout}>Sair</DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       </div>

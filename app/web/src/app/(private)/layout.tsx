@@ -1,8 +1,15 @@
+import { Suspense } from "react";
 import { AppSidebar } from "@/components/app-sidebar";
 import { SidebarProvider } from "@/components/ui/sidebar";
-import { PrivateHeader } from "./private-header";
+import { PrivateHeader } from "../../components/private-header";
+import { verifySession } from "@/lib/session";
 
-export default function Layout({ children }: { children: React.ReactNode }) {
+async function AuthenticatedShell({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  await verifySession();
   return (
     <SidebarProvider>
       <AppSidebar />
@@ -11,5 +18,13 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         {children}
       </main>
     </SidebarProvider>
+  );
+}
+
+export default function Layout({ children }: { children: React.ReactNode }) {
+  return (
+    <Suspense fallback={null}>
+      <AuthenticatedShell>{children}</AuthenticatedShell>
+    </Suspense>
   );
 }
